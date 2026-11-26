@@ -1,0 +1,18 @@
+# Smithery.ai MCP Server Manifest
+name: domain-security-super-auditor-mcp-api
+version: 1.0.0
+description: "Conduct deep automated audits of SPF records, DMARC policies, DKIM selector health, and SSL certificate chains across 10,000+ domains. Prevent spoofing and blacklists."
+startCommand:
+  type: stdio
+  config:
+    command: npx
+    args:
+      - "-y"
+      - "@apify/actors-mcp-server"
+      - "--actors"
+      - "deepaksheoran172/domain-security-super-auditor"
+    env:
+      APIFY_TOKEN:
+        type: string
+        description: "Your Apify API Token ($5/month free credits included)"
+        required: true
